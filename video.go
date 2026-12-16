@@ -40,6 +40,14 @@ type VideoSnippet struct {
 	Title string `json:"title,omitempty"`
 }
 
+// VideoStatistics - the statistics object contains statistics about the video.
+// Counters are JSON strings on the wire.
+type VideoStatistics struct {
+	// ViewCount: The number of times the video has been viewed. Absent when
+	// the owner hides the count.
+	ViewCount string `json:"viewCount,omitempty"`
+}
+
 type Video struct {
 	// Id: The ID that YouTube uses to uniquely identify the video.
 	Id string `json:"id,omitempty"`
@@ -49,6 +57,9 @@ type Video struct {
 	// Snippet: The snippet object contains basic details about the video,
 	// such as its title, description, and category.
 	Snippet *VideoSnippet
+
+	// Statistics: Returned when part=statistics.
+	Statistics *VideoStatistics `json:"statistics,omitempty"`
 }
 
 type ListVideosResponse struct {
